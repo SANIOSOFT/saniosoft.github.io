@@ -1,23 +1,132 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>SANIO POS – downloading</title>
-<style>body{background:#0b0b14;color:#fff;font-family:sans-serif;text-align:center;padding:12vh 20px}
-a{color:#00e5ff;font-size:22px}p{color:#9a9cb5}</style></head>
-<body><h1>SANIO POS</h1><p id="msg">Starting the download of the newest version…</p>
-<p><a id="go" href="https://saniosoft.github.io/?c=business">Download page</a></p>
+<title>SANIO POS – Free POS app for mobile shops & retail stores (Android) | Pakistan</title>
+<meta name="description" content="SANIO POS is a point of sale app for Android phones and tablets: sales invoices, IMEI stock, purchases, returns, installments, customer & vendor khata, expenses, reports and your own online store. 30 days free, then US$5 a year.">
+<meta name="keywords" content="SANIO POS, POS app, point of sale app, mobile shop software, mobile shop POS, IMEI stock app, inventory app, billing app, invoice app, khata app, udhar app, installment app, shop management app, retail POS Android, POS software Pakistan, dukan app, mobile shop app Pakistan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://saniosoft.github.io/pos/">
+<link rel="icon" href="/icons/saniopos.png">
+<meta name="theme-color" content="#0d47a1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SANIO Software House">
+<meta property="og:title" content="SANIO POS – POS app for mobile shops and stores">
+<meta property="og:description" content="Sales, IMEI stock, purchases, khata, installments, reports and your own online store – on your Android phone. 30 days free.">
+<meta property="og:url" content="https://saniosoft.github.io/pos/">
+<meta property="og:image" content="https://saniosoft.github.io/icons/saniopos.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SANIO POS",
+      "operatingSystem": "Android 7.0 or later",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Point of sale",
+      "description": "Point of sale app for mobile shops and retail stores: sales invoices, IMEI-wise stock, purchases, returns, installments, customer and vendor ledgers, expenses, reports, Google Drive backup and an online store.",
+      "url": "https://saniosoft.github.io/pos/",
+      "downloadUrl": "https://github.com/qayaskhan2000/sanio-pos/releases/latest",
+      "image": "https://saniosoft.github.io/icons/saniopos.png",
+      "offers": [
+        { "@type": "Offer", "name": "30-day free trial", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Yearly plan", "price": "5", "priceCurrency": "USD" }
+      ],
+      "author": { "@type": "Organization", "name": "SANIO Software House", "url": "https://saniosoft.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How much does SANIO POS cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is free for 30 days. After that the plan is US$5 for a whole year." } },
+        { "@type": "Question", "name": "Does SANIO POS keep IMEI-wise stock for mobile shops?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every phone is stored with its IMEI numbers, so you can scan or search an IMEI to sell it, return it or see its history." } },
+        { "@type": "Question", "name": "Can I sell on installments and keep customer khata?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Installment plans, customer and vendor balances (khata / udhar), payment reminders on WhatsApp and account statements are built in." } },
+        { "@type": "Question", "name": "Do I get an online store?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your products appear on the SANIO Shop website (sanioshop.web.app), where buyers can order with cash on delivery, JazzCash, Easypaisa or bank transfer." } },
+        { "@type": "Question", "name": "Is my data safe?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your shop data stays on your phone, with backup to your own Google Drive or to a file. Deleting or editing saved records needs an admin password." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--b:#0d47a1;--bg:#f4f7fc;--t:#18202e;--m:#5a6478}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.55}
+header{background:linear-gradient(135deg,#0d47a1,#1976d2);color:#fff;padding:42px 20px 50px;text-align:center}
+header img{width:84px;height:84px;border-radius:20px;background:#fff;padding:6px}
+h1{font-size:clamp(26px,5vw,40px);margin:12px 0 6px}header p{max-width:640px;margin:0 auto 22px;opacity:.92;font-size:17px}
+.btn{display:inline-block;background:#fff;color:var(--b);font-weight:700;padding:14px 26px;border-radius:30px;text-decoration:none;font-size:18px;margin:6px}
+.btn.o{background:transparent;color:#fff;border:2px solid #fff}
+#ver{font-size:14px;opacity:.85;margin-top:8px}
+main{max-width:980px;margin:0 auto;padding:30px 18px}
+h2{font-size:24px;margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--m);font-size:15px}
+ol li{margin:6px 0}details{background:#fff;border-radius:12px;padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.ur{direction:rtl;font-size:17px;background:#fff;border-radius:14px;padding:16px 18px}
+footer{text-align:center;color:var(--m);font-size:14px;padding:30px 16px}footer a{color:var(--b)}
+</style>
+</head>
+<body>
+<header>
+  <img src="/icons/saniopos.png" alt="SANIO POS app icon" width="84" height="84">
+  <h1>SANIO POS – point of sale app for shops</h1>
+  <p>Sell, buy and keep IMEI-wise stock on your Android phone or tablet. Customer khata, installments, reports and your own online store, all in one app.</p>
+  <a class="btn" id="dl" href="https://github.com/qayaskhan2000/sanio-pos/releases/latest">⬇ Download free (Android)</a>
+  <a class="btn o" href="https://sanioshop.web.app/">🛒 See the online store</a>
+  <div id="ver">30 days free · then US$5 a year</div>
+</header>
+<main>
+  <h2>Everything a mobile shop or store needs</h2>
+  <div class="grid">
+    <div class="card"><h3>🧾 Sales & invoices</h3><p>Fast checkout with barcode or IMEI scan, discounts, tax, PDF and thermal bills, invoices on WhatsApp and email.</p></div>
+    <div class="card"><h3>📱 IMEI-wise stock</h3><p>Every phone stored with IMEI 1 and 2. Search any IMEI to see when it was bought, sold or returned.</p></div>
+    <div class="card"><h3>📦 Purchases & inventory</h3><p>Vendor bills, opening stock, accessories by quantity, low-stock alerts, categories and product photos.</p></div>
+    <div class="card"><h3>📒 Khata (udhar) & installments</h3><p>Customer and vendor balances, installment plans, WhatsApp payment reminders and account statements.</p></div>
+    <div class="card"><h3>↩️ Returns</h3><p>Customer returns and returns to vendor, with refunds, store credit and defective stock tracking.</p></div>
+    <div class="card"><h3>📊 Reports & expenses</h3><p>Daily sales, profit, stock value, expenses and best sellers for any date range.</p></div>
+    <div class="card"><h3>🛒 Your own online store</h3><p>Products go live on SANIO Shop. Buyers order with cash on delivery, JazzCash, Easypaisa or bank transfer.</p></div>
+    <div class="card"><h3>🔒 Safe & backed up</h3><p>Data stays on your phone, backup to your Google Drive, app PIN, and an admin password for every edit or delete.</p></div>
+  </div>
+
+  <h2>How to install</h2>
+  <ol>
+    <li>Open this page on the shop's Android phone or tablet and press <b>Download free</b>.</li>
+    <li>Open the downloaded file and allow “install unknown apps” when Android asks.</li>
+    <li>Create your shop account. New versions update from inside the app.</li>
+  </ol>
+
+  <h2>اردو میں</h2>
+  <p class="ur">SANIO POS موبائل شاپ اور دکانوں کے لیے پوائنٹ آف سیل ایپ ہے: سیل انوائس، IMEI کے ساتھ اسٹاک، خریداری، ریٹرن، قسطیں، کسٹمر اور وینڈر کا کھاتہ (ادھار)، اخراجات، رپورٹس اور آپ کا اپنا آن لائن اسٹور۔ 30 دن مفت، پھر صرف 5 ڈالر سالانہ۔</p>
+
+  <h2>Questions</h2>
+  <details><summary>How much does SANIO POS cost?</summary><p>Free for 30 days. After that US$5 for a whole year.</p></details>
+  <details><summary>Does it work for mobile shops with IMEI numbers?</summary><p>Yes – it was made for mobile shops. Each phone is kept with its IMEI numbers, and accessories by quantity.</p></details>
+  <details><summary>Can I sell on installments and keep khata?</summary><p>Yes. Installment plans, customer and vendor balances, WhatsApp reminders and statements are built in.</p></details>
+  <details><summary>Do I get an online store?</summary><p>Yes, on <a href="https://sanioshop.web.app/">sanioshop.web.app</a>, with cash on delivery, JazzCash, Easypaisa or bank transfer.</p></details>
+  <details><summary>Where is my data kept?</summary><p>On your phone, with backup to your own Google Drive or to a file.</p></details>
+</main>
+<footer>
+  SANIO POS by <a href="https://saniosoft.github.io/">SANIO Software House</a> · WhatsApp <a href="https://wa.me/923334767721">+92 333 4767721</a> ·
+  <a href="https://github.com/qayaskhan2000/sanio-pos/releases">All versions</a> · <a href="https://sanioshop.web.app/privacy.html">Privacy</a>
+</footer>
 <script>
-// finds the newest release and starts the POS app straight away
-fetch('https://api.github.com/repos/qayaskhan2000/sanio-pos/releases/latest')
-  .then(r => r.json())
-  .then(rel => {
-    const a = (rel.assets || []).find(x => x.name.endsWith('.apk'));
-    if (!a) throw 0;
-    document.getElementById('go').href = a.browser_download_url;
-    document.getElementById('go').textContent = 'Press here if the download does not start';
-    document.getElementById('msg').textContent = 'Downloading ' + a.name + '…';
-    location.href = a.browser_download_url;
-  })
-  .catch(() => { location.href = 'https://github.com/qayaskhan2000/sanio-pos/releases/latest'; });
-</script></body></html>
+// point the button at the newest APK; ?dl=1 starts the download straight away (for shared links)
+fetch('https://api.github.com/repos/qayaskhan2000/sanio-pos/releases/latest').then(r => r.json()).then(rel => {
+  const a = (rel.assets || []).find(x => x.name.endsWith('.apk'));
+  if (!a) return;
+  const b = document.getElementById('dl');
+  b.href = a.browser_download_url;
+  b.textContent = '⬇ Download free – version ' + String(rel.tag_name || '').replace(/^v/, '');
+  if (new URLSearchParams(location.search).has('dl')) location.href = a.browser_download_url;
+}).catch(() => {});
+</script>
+</body>
+</html>

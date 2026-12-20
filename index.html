@@ -167,6 +167,15 @@ const APPS = [
     more: { label: 'Details', href: 'https://qayaskhan2000.github.io/saniotv-updates/' }
   },
   {
+    id: 'saniotv-windows', cat: 'entertainment', name: 'SANIO 4K TV for Windows', kind: 'Media app for Windows PCs',
+    icon: 'icons/saniotv-windows.png', badges: ['Windows 10', 'Windows 11', 'Free'],
+    text: 'Movies and series from your Stremio addons on your PC, with a built-in player. Nothing else to install.',
+    points: ['Home, Movies, Series and Search from your addons', 'Best links first, with a language filter', 'Sources button: switch links without leaving the video', 'Continue Watching, keyboard works like a TV remote'],
+    repo: 'saniotv-windows',
+    downloads: [ { label: '💻 Download for Windows', match: n => n.endsWith('.exe'), primary: true } ],
+    more: { label: 'Details', href: 'https://github.com/qayaskhan2000/saniotv-windows' }
+  },
+  {
     id: 'saniopos', cat: 'business', name: 'SANIO POS', kind: 'Point of sale for shops',
     icon: 'icons/saniopos.png', badges: ['Android phone', 'Tablet', '30 days free'],
     text: 'Sell, buy and keep stock on your phone or tablet, with your own online store where customers can order.',

@@ -153,6 +153,7 @@ const USER = 'qayaskhan2000';
 const CATEGORIES = [
   { key: 'entertainment', label: '🎬 Entertainment', sub: 'Movies, dramas, YouTube and live TV' },
   { key: 'business', label: '🧾 Business', sub: 'Run your shop' },
+  { key: 'personal', label: '📒 Personal', sub: 'Your own money' },
   { key: 'os', label: '💻 Operating Systems', sub: 'Turn a PC into a TV box' }
 ];
 const APPS = [
@@ -198,10 +199,10 @@ const APPS = [
     note: 'Free for 30 days, then US$5 a year.'
   },
   {
-    id: 'sanioaccountant', cat: 'business', name: 'Sanio Accountant', kind: 'Khata and cash book',
+    id: 'sanioaccountant', cat: 'personal', name: 'Sanio Accountant', kind: 'Simple money diary for everyone',
     icon: 'icons/sanioaccountant.svg', badges: ['Android phone', 'Works offline', 'Free'],
-    text: 'A simple khata for your shop. Write what you gave and what you got, and always know the balance.',
-    points: ['Customer and supplier khata', 'WhatsApp reminders and PDF statements', 'Cash book, reports and Excel export', 'English and Urdu'],
+    text: 'Write the cash you give to people, what comes back, and what you spend at home. Nothing else to learn.',
+    points: ['Who owes you, and whom you owe', 'Daily spending: groceries, bills, house', 'WhatsApp reminders and monthly reports', 'English and Urdu'],
     repo: 'sanio-accountant',
     downloads: [ { label: '⬇ Download', match: n => n.endsWith('.apk'), primary: true } ],
     more: { label: 'Details', href: 'https://saniosoft.github.io/accountant/' }

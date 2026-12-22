@@ -132,6 +132,7 @@
       <div class="box">📺 <b>SANIO 4K TV for TV</b><code>saniosoft.github.io/tv</code><p>Type it in the Downloader app on your TV.</p></div>
       <div class="box">📱 <b>SANIO 4K TV for phone</b><code>saniosoft.github.io/phone</code><p>Open it in Chrome on your phone.</p></div>
       <div class="box">🧾 <b>SANIO POS</b><code>saniosoft.github.io/pos</code><p>Open it on the shop's phone or tablet.</p></div>
+      <div class="box">🖥️ <b>SANIO POS for Windows</b><code>saniosoft.github.io/?c=business</code><p>Open it on the shop's PC and press Download for Windows.</p></div>
       <div class="box">💻 <b>Sanio Android TV (PC)</b><code>saniosoft.github.io/iso</code><p>Downloads the ISO for a USB stick.</p></div>
     </div>
   </div>
@@ -183,6 +184,16 @@ const APPS = [
     repo: 'sanio-pos',
     downloads: [ { label: '⬇ Download', match: n => n.endsWith('.apk'), primary: true } ],
     more: { label: 'Online store', href: 'https://sanioshop.web.app/' },
+    note: 'Free for 30 days, then US$5 a year.'
+  },
+  {
+    id: 'saniopos-windows', cat: 'business', name: 'SANIO POS for Windows', kind: 'Point of sale for Windows PCs',
+    icon: 'icons/saniopos.png', badges: ['Windows PC', 'Works offline', '30 days free'],
+    text: 'Run your shop from your computer or laptop. Works without internet and needs no sign-in.',
+    points: ['Sales, purchases, returns and installments', 'Stock, categories, customers and Udhar Khata', 'Reports, PDF bills and backup to a file', 'Tells you when a new version is ready'],
+    repo: 'sanio-pos',
+    downloads: [ { label: '💻 Download for Windows', match: n => n.endsWith('.exe'), primary: true } ],
+    more: { label: 'All versions', href: 'https://github.com/qayaskhan2000/sanio-pos/releases' },
     note: 'Free for 30 days, then US$5 a year.'
   },
   {
@@ -308,6 +319,8 @@ function fillReleases() {
         const asset = d.match && (rel.assets || []).find(x => d.match(x.name));
         const a = document.getElementById(`dl-${app.id}-${i}`);
         if (asset && a) { a.href = asset.browser_download_url; a.classList.remove('off'); }
+        // the newest release has no file for this system: show all versions instead of a dead button
+        else if (a && d.match) { a.href = `https://github.com/${USER}/${app.repo}/releases`; a.classList.remove('off'); }
       });
     };
     if (app.id in releases) { apply(releases[app.id]); return; }

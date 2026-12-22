@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanio Accountant – free khata app for Android</title>
+<meta name="description" content="Sanio Accountant is a free khata and cash book app for Android, in English and Urdu: customer and supplier balances, WhatsApp reminders, PDF statements and reports. Works without internet.">
+<link rel="canonical" href="https://saniosoft.github.io/accountant/">
+<link rel="icon" href="/icons/sanioaccountant.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1f3b73">
+<meta property="og:title" content="Sanio Accountant – free khata app">
+<meta property="og:description" content="Customer and supplier khata, cash book and reports on your Android phone. English and Urdu.">
+<meta property="og:url" content="https://saniosoft.github.io/accountant/">
+<style>
+:root{--ink:#1f3b73;--bg:#f5f7fb;--card:#fff;--t:#171c28;--m:#535c70;--line:#d5dbe8;--in:#12734a;--out:#b3261e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#afc4f5;--bg:#0f131c;--card:#181d29;--t:#e5e9f2;--m:#aeb7ca;--line:#333b4d;--in:#6fd3a2;--out:#ff9c92}}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t)}
+main{max-width:680px;margin:0 auto;padding:56px 20px 40px}
+img{display:block;border-radius:20px}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.1;margin:24px 0 12px;letter-spacing:-.02em}
+h2{font-size:22px;margin:48px 0 12px}
+.lead{font-size:20px;color:var(--m);margin:0 0 28px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;padding:15px 28px;border-radius:12px;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.small{font-size:15px;color:var(--m);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:44px;background:var(--card);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+caption{text-align:start;font-weight:600;padding-bottom:10px}
+td{padding:13px 18px;border-top:1px solid var(--line)}tr:first-child td{border-top:0}
+td:last-child{text-align:end;font-weight:600}.in{color:var(--in)}.out{color:var(--out)}
+li{margin:8px 0}ul,ol{padding-inline-start:22px;margin:0}
+[lang=ur]{line-height:2}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:15px;color:var(--m)}a{color:var(--ink)}a.btn{color:var(--bg)}
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/sanioaccountant.svg" alt="" width="88" height="88">
+  <h1>Sanio Accountant</h1>
+  <p class="lead">A simple khata for your shop. Write what you gave and what you got, and always know the balance.</p>
+  <a class="btn" id="dl" href="https://github.com/qayaskhan2000/sanio-accountant/releases/latest">Download for Android</a>
+  <p class="small" id="ver">Free · Android 7 or newer</p>
+
+  <table>
+    <caption>Example khata</caption>
+    <tr><td>You gave</td><td class="out">Rs 1,900</td></tr>
+    <tr><td>You got</td><td class="in">Rs 1,000</td></tr>
+    <tr><td>You'll get</td><td class="in">Rs 900</td></tr>
+  </table>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Khata for customers and suppliers, with the balance after every entry</li>
+    <li>Payment reminders on WhatsApp or SMS</li>
+    <li>PDF statements you can share</li>
+    <li>Cash book, monthly reports and export for Excel</li>
+    <li>English and Urdu, with text size, icon size and colours you choose</li>
+    <li>Works without internet</li>
+  </ul>
+
+  <h2>How to install</h2>
+  <ol>
+    <li>Open this page on your phone and tap Download.</li>
+    <li>Open the downloaded file. If Android asks, allow your browser to install apps.</li>
+    <li>Updates install over the old version and keep your khata.</li>
+  </ol>
+
+  <div lang="ur" dir="rtl">
+    <h2>اردو میں</h2>
+    <p>سانیو اکاؤنٹنٹ آپ کی دکان کا آسان کھاتہ ہے۔ گاہک اور سپلائر کا لین دین لکھیں، واٹس ایپ پر یاد دہانی بھیجیں، کیش بک اور رپورٹ دیکھیں۔ مفت ہے اور انٹرنیٹ کے بغیر چلتا ہے۔</p>
+  </div>
+
+  <footer>By <a href="/">SANIO Software House</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/qayaskhan2000/sanio-accountant/releases">All versions</a></footer>
+</main>
+<script>
+fetch('https://api.github.com/repos/qayaskhan2000/sanio-accountant/releases/latest').then(r => r.json()).then(rel => {
+  const apk = (rel.assets || []).find(a => a.name.endsWith('.apk'));
+  if (!apk) return;
+  document.getElementById('dl').href = apk.browser_download_url;
+  document.getElementById('ver').textContent = 'Free · Version ' + rel.tag_name.replace(/^v/, '') + ' · Android 7 or newer';
+}).catch(() => {});
+</script>
+</body>
+</html>

@@ -133,6 +133,7 @@
       <div class="box">📱 <b>SANIO 4K TV for phone</b><code>saniosoft.github.io/phone</code><p>Open it in Chrome on your phone.</p></div>
       <div class="box">🧾 <b>SANIO POS</b><code>saniosoft.github.io/pos</code><p>Open it on the shop's phone or tablet.</p></div>
       <div class="box">🖥️ <b>SANIO POS for Windows</b><code>saniosoft.github.io/?c=business</code><p>Open it on the shop's PC and press Download for Windows.</p></div>
+      <div class="box">📒 <b>Sanio Accountant</b><code>saniosoft.github.io/accountant</code><p>Open it on your phone.</p></div>
       <div class="box">💻 <b>Sanio Android TV (PC)</b><code>saniosoft.github.io/iso</code><p>Downloads the ISO for a USB stick.</p></div>
     </div>
   </div>
@@ -195,6 +196,15 @@ const APPS = [
     downloads: [ { label: '💻 Download for Windows', match: n => n.endsWith('.exe'), primary: true } ],
     more: { label: 'All versions', href: 'https://github.com/qayaskhan2000/sanio-pos/releases' },
     note: 'Free for 30 days, then US$5 a year.'
+  },
+  {
+    id: 'sanioaccountant', cat: 'business', name: 'Sanio Accountant', kind: 'Khata and cash book',
+    icon: 'icons/sanioaccountant.svg', badges: ['Android phone', 'Works offline', 'Free'],
+    text: 'A simple khata for your shop. Write what you gave and what you got, and always know the balance.',
+    points: ['Customer and supplier khata', 'WhatsApp reminders and PDF statements', 'Cash book, reports and Excel export', 'English and Urdu'],
+    repo: 'sanio-accountant',
+    downloads: [ { label: '⬇ Download', match: n => n.endsWith('.apk'), primary: true } ],
+    more: { label: 'Details', href: 'https://saniosoft.github.io/accountant/' }
   },
   {
     id: 'sanio-os', cat: 'os', name: 'Sanio Android TV', kind: 'Android TV for 64-bit PCs and mini PCs',

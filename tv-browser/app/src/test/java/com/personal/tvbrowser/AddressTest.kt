@@ -13,6 +13,7 @@ class AddressTest {
     @Test fun site() {
         assertTrue(Address.sameSite("https://a.film.com/x", "https://www.film.com"))
         assertFalse(Address.sameSite("https://ads.com.pk", "https://film.com.pk"))
+        assertTrue(Address.isAdvert("https://googleads.g.doubleclick.net/pcs/click")); assertFalse(Address.isAdvert("https://jazz.com.pk"))
         assertFalse(Address.sameSite("https://ads.net", "https://film.com"))
     }
     @Test fun media() {

@@ -65,6 +65,8 @@ class MainActivity : AppCompatActivity() {
     private var filmSavedAt = 0L
     private var filmPointer = false
     private var blockedPopup: String? = null
+    private var chosenLink = "" // the link under the frame when OK was pressed
+    private var chosenAt = 0L
     private var pressedAt = -10 * 60_000L
     private var okHeld = false
     private var menuOpened = false
@@ -201,8 +203,17 @@ class MainActivity : AppCompatActivity() {
                 override fun shouldOverrideUrlLoading(t: WebView, r: WebResourceRequest): Boolean {
                     val url = r.url.toString()
                     if (Address.isWeb(url)) {
-                        if (Address.sameSite(url, web?.url.orEmpty())) web?.loadUrl(url)
-                        else { blockedPopup = url; toast("Pop-up blocked") }
+                        val wanted = chosenLink.isNotEmpty() && SystemClock.uptimeMillis() - chosenAt < 5000 && Address.sameSite(url, chosenLink)
+                        if (wanted || Address.sameSite(url, web?.url.orEmpty())) web?.loadUrl(url)
+                        else {
+                            blockedPopup = url
+                            // Stay quiet when the page did what was asked. Otherwise say how to open it.
+                            val before = web?.url
+                            ui.page.postDelayed({
+                                if (web?.url == before && video == null && !filmPlaying && !Address.isAdvert(url))
+                                    toast("This site wants to open ${Uri.parse(url).host}. To allow it: hold OK, then More.")
+                            }, 2500)
+                        }
                     }
                     t.post { t.destroy() }
                     return true
@@ -366,7 +377,11 @@ class MainActivity : AppCompatActivity() {
         val w = web ?: return
         w.evaluateJavascript("window.__tv&&__tv.target?__tv.target():''") { result ->
             val p = (JSONTokener(result).nextValue() as? String)?.split(",") ?: return@evaluateJavascript
-            if (p.size != 3 || video != null) return@evaluateJavascript
+            if (video != null) return@evaluateJavascript
+            if (p[0] == "ad") { toast("Advert is playing. If it hangs: hold OK, then Reload."); return@evaluateJavascript }
+            if (p[0] == "open" && p.size == 2) { val u = Uri.decode(p[1]); if (Address.isWeb(u)) go(u); return@evaluateJavascript }
+            if (p.size != 4) return@evaluateJavascript
+            chosenLink = Uri.decode(p[3]); chosenAt = SystemClock.uptimeMillis()
             val x = p[0].toFloatOrNull() ?: return@evaluateJavascript
             val y = p[1].toFloatOrNull() ?: return@evaluateJavascript
             // OK on a video that is already running puts it back to full screen.

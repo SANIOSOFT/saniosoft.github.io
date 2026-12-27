@@ -233,7 +233,7 @@
     if (b.t < m || b.b > H() - m || side) el.scrollIntoView({ block: b.h > H() * 0.8 ? 'start' : 'center', inline: side ? 'center' : 'nearest', behavior: 'instant' });
     draw();
   }
-  var PLAY = /^\s*(play\s*)?(watch|play|resume|continue)( now| episode| movie| film)?\s*$/i;
+  var PLAY = /^\s*(play\s*)?(watch|play|resume|continue)( now| all| full| episode| movie| film| video| trailer)?\s*$/i;
   function first(patient) {
     var list = tiles().filter(function (o) { return onScreen(o.b) && reachable(o); });
     var flow = list.filter(function (o) { return !fixed(o.el) && !o.el.closest('header,nav,footer'); });
@@ -241,6 +241,8 @@
     if (!list.length) return false;
     var go = list.filter(function (o) { return PLAY.test(o.el.innerText || ''); });
     if (go.length) { cur = go[0].el; draw(); return true; }
+    var other = list.filter(function (o) { return !/^\W*(go )?back\W*$/i.test(o.el.innerText || o.el.ariaLabel || ''); });
+    if (other.length) list = other;
     var posters = list.filter(function (o) { return o.b.w * o.b.h > 9000 && (o.el.querySelector('img,picture') || /^(VIDEO|IFRAME)$/.test(o.el.tagName)); });
     var from = posters.length ? posters : list;
     from.sort(function (a, b) { return Math.abs(a.b.t - b.b.t) > 30 ? a.b.t - b.b.t : a.b.l - b.b.l; });
@@ -307,15 +309,27 @@
     if (bar) { pick(bar.el); return 'ok'; }
     return dir === 'up' ? 'top' : 'none';
   };
-  /** Where to tap for OK: "x,y,isMedia" as a share of the visible page. */
+  /** True when a tap here would press an advert that covers the player. */
+  function onAdvert(x, y) {
+    return document.elementsFromPoint(x, y).slice(0, 6).some(function (e) {
+      if (advert(e)) return true;
+      return e.tagName === 'VIDEO' && e.title === 'Advertisement' && !e.paused;
+    }) || Array.prototype.some.call(document.querySelectorAll('video[title=Advertisement]'), function (v) {
+      var b = v.getBoundingClientRect(); return !v.paused && b.width > 100 && x > b.left && x < b.right && y > b.top && y < b.bottom;
+    });
+  }
+  /** Where to tap for OK: "x,y,isMedia,outsideLink" with x and y as a share of the visible page, or "ad". */
   window.__tv.target = function () {
     if (!cur || !cur.isConnected || !onScreen(box(cur))) return first() ? 'wait' : '';
     var p = point(cur, box(cur));
-    var t = box(cur), inside = p && p[0] > t.l + t.w * 0.2 && p[0] < t.r - t.w * 0.2;
-    if (!inside && !/^(IFRAME|VIDEO|INPUT|SELECT|TEXTAREA)$/.test(cur.tagName)) { cur.click(); return 'wait'; } // half covered, for example by an arrow
+    var out = cur.tagName === 'A' && cur.target && cur.target !== '_self' && /^https?:/.test(cur.href) ? encodeURIComponent(cur.href) : '';
+    var t = box(cur);
+    if (t.w > 200 && t.h > 110 && onAdvert(p ? p[0] : t.x, p ? p[1] : t.y)) return 'ad';
+    var inside = p && p[0] > t.l + t.w * 0.2 && p[0] < t.r - t.w * 0.2;
+    if (!inside && !/^(IFRAME|VIDEO|INPUT|SELECT|TEXTAREA)$/.test(cur.tagName)) { if (out) return 'open,' + out; cur.click(); return 'wait'; } // half covered, for example by an arrow
     if (!p) return '';
     var v = window.visualViewport || { offsetLeft: 0, offsetTop: 0, width: W(), height: H() };
-    return (p[0] - v.offsetLeft) / v.width + ',' + (p[1] - v.offsetTop) / v.height + ',' + (/^(VIDEO|IFRAME)$/.test(cur.tagName) ? 1 : 0);
+    return (p[0] - v.offsetLeft) / v.width + ',' + (p[1] - v.offsetTop) / v.height + ',' + (/^(VIDEO|IFRAME)$/.test(cur.tagName) ? 1 : 0) + ',' + out;
   };
   window.__tv.page = function (n) { scrollBy({ top: n * 0.85 * H(), behavior: 'instant' }); cur = null; last = null; first(); };
   window.__tv.size = function (w) { window.__tvWidth = w; fit(); };

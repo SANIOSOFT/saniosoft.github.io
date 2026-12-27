@@ -24,6 +24,10 @@ object Address {
         // com.pk, co.uk and similar need three parts.
         return p.takeLast(if (p.size > 2 && p.last().length == 2 && p[p.size - 2].length <= 3) 3 else 2).joinToString(".")
     }
+    private val ads = setOf("doubleclick.net", "googlesyndication.com", "googleadservices.com", "2mdn.net", "adnxs.com",
+        "criteo.com", "taboola.com", "outbrain.com", "admaster.cc", "popads.net", "amazon-adsystem.com")
+    fun isAdvert(url: String) = site(url) in ads
+
     fun sameSite(a: String, b: String) = site(a).let { it.isNotEmpty() && it == site(b) }
 
     /** A link that is itself a media file. */

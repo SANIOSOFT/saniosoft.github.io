@@ -132,6 +132,8 @@
       <div class="box">📺 <b>SANIO 4K TV for TV</b><code>saniosoft.github.io/tv</code><p>Type it in the Downloader app on your TV.</p></div>
       <div class="box">📱 <b>SANIO 4K TV for phone</b><code>saniosoft.github.io/phone</code><p>Open it in Chrome on your phone.</p></div>
       <div class="box">🎭 <b>Sanio Drama</b><code>saniosoft.github.io/drama</code><p>Type it in the Downloader app on your TV, or open it on your phone.</p></div>
+      <div class="box">🌐 <b>TV Browser</b><code>saniosoft.github.io/browser</code><p>Type it in the Downloader app on your TV.</p></div>
+      <div class="box">▶️ <b>My Player</b><code>saniosoft.github.io/player</code><p>Type it in the Downloader app on your TV, or open it on your phone.</p></div>
       <div class="box">🧾 <b>SANIO POS</b><code>saniosoft.github.io/pos</code><p>Open it on the shop's phone or tablet.</p></div>
       <div class="box">🖥️ <b>SANIO POS for Windows</b><code>saniosoft.github.io/?c=business</code><p>Open it on the shop's PC and press Download for Windows.</p></div>
       <div class="box">📒 <b>Sanio Accountant</b><code>saniosoft.github.io/accountant</code><p>Open it on your phone.</p></div>
@@ -188,6 +190,26 @@ const APPS = [
     fixed: { version: 'Version 1.2 · Beta' },
     downloads: [ { label: '⬇ Download', primary: true, href: 'https://github.com/qayaskhan2000/sanio-ary-plus/raw/main/tv.apk?v=1.2' } ],
     more: { label: 'Details', href: 'https://github.com/qayaskhan2000/sanio-ary-plus' }
+  },
+  {
+    id: 'tv-browser', cat: 'entertainment', name: 'TV Browser', kind: 'Web browser for the TV remote',
+    icon: 'icons/tv-browser.svg', badges: ['Android TV', 'Phone', 'Free', 'Beta'],
+    text: 'Open websites on your TV without a mouse. The arrows jump from tile to tile and OK opens.',
+    points: ['Videos play full screen: OK pauses, left and right skip 10 seconds', 'Continue watching and your own saved websites', 'Blocks pop-ups that open other sites', 'VPN button opens Proton VPN (separate app)'],
+    repo: null,
+    fixed: { version: 'Version 2.0 · Beta' },
+    downloads: [ { label: '⬇ Download', primary: true, href: 'https://github.com/SANIOSOFT/saniosoft.github.io/raw/main/browser/tv-browser.apk?v=2.0' } ],
+    more: { label: 'Code', href: 'https://github.com/SANIOSOFT/saniosoft.github.io/tree/app-source/tv-browser' }
+  },
+  {
+    id: 'my-player', cat: 'entertainment', name: 'My Player', kind: 'Playlist player for TV and phones',
+    icon: 'icons/my-player.svg', badges: ['Android TV', 'Phone', 'Free', 'Beta'],
+    text: 'Plays your own M3U playlists and stream links. It comes without playlists: you add the ones you have the right to watch.',
+    points: ['Categories, search and favorites', 'Channel up and down with the TV remote', 'Reconnects by itself when a stream drops', '18+ filter with a PIN'],
+    repo: null,
+    fixed: { version: 'Version 1.0 · Beta' },
+    downloads: [ { label: '⬇ Download', primary: true, href: 'https://github.com/SANIOSOFT/saniosoft.github.io/raw/main/player/my-player.apk?v=1.0' } ],
+    more: { label: 'Code', href: 'https://github.com/SANIOSOFT/saniosoft.github.io/tree/app-source/my-player' }
   },
   {
     id: 'saniopos', cat: 'business', name: 'SANIO POS', kind: 'Point of sale for shops',

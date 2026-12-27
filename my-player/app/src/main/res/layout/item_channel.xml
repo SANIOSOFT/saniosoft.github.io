@@ -1,0 +1,20 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="72dp" android:layout_margin="4dp"
+    android:background="@drawable/item_bg" android:clickable="true" android:focusable="true"
+    android:gravity="center_vertical" android:padding="10dp">
+    <FrameLayout android:layout_width="64dp" android:layout_height="48dp">
+        <TextView android:id="@+id/initial" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:textColor="@color/accent" android:textSize="22sp" android:textStyle="bold"/>
+        <ImageView android:id="@+id/logo" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:importantForAccessibility="no" android:scaleType="fitCenter"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="12dp" android:orientation="vertical">
+        <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:ellipsize="end" android:maxLines="1" android:textColor="@color/text" android:textSize="16sp"/>
+        <TextView android:id="@+id/group" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:ellipsize="end" android:maxLines="1" android:textColor="@color/muted" android:textSize="13sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/star" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="★" android:textColor="#F5C542" android:textSize="18sp"/>
+</LinearLayout>

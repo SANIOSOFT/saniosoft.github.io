@@ -1,0 +1,4 @@
+<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;background:#111;color:#eee;font:16px sans-serif}header{position:sticky;top:0;background:#222;padding:12px;z-index:5}header *{margin-right:12px;color:#fff}.row{display:flex;overflow-x:auto;gap:12px;padding:12px}.c{flex:0 0 150px}.c img{width:150px;height:210px;background:#467;display:block}.c a{color:#ddd}</style>
+<header><a href="#home">Home</a><a href="#g">Genres</a><input id=q placeholder=Search></header>
+<script>for(let r=0;r<4;r++){document.write('<h3>Row '+r+'</h3><div class=row id=r'+r+'>');for(let i=0;i<14;i++)document.write(`<div class=c><a id=p${r}_${i} href="#m${r}_${i}"><img></a><a class=t href="#m${r}_${i}">Film ${r}-${i}</a></div>`);document.write('</div>')}</script>
+<p style="height:1500px">long text</p><iframe id=fr src="player.html" allow="fullscreen" style="width:800px;height:450px;border:0"></iframe>

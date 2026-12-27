@@ -131,6 +131,7 @@
     <div class="easy">
       <div class="box">📺 <b>SANIO 4K TV for TV</b><code>saniosoft.github.io/tv</code><p>Type it in the Downloader app on your TV.</p></div>
       <div class="box">📱 <b>SANIO 4K TV for phone</b><code>saniosoft.github.io/phone</code><p>Open it in Chrome on your phone.</p></div>
+      <div class="box">🎭 <b>Sanio Drama</b><code>saniosoft.github.io/drama</code><p>Type it in the Downloader app on your TV, or open it on your phone.</p></div>
       <div class="box">🧾 <b>SANIO POS</b><code>saniosoft.github.io/pos</code><p>Open it on the shop's phone or tablet.</p></div>
       <div class="box">🖥️ <b>SANIO POS for Windows</b><code>saniosoft.github.io/?c=business</code><p>Open it on the shop's PC and press Download for Windows.</p></div>
       <div class="box">📒 <b>Sanio Accountant</b><code>saniosoft.github.io/accountant</code><p>Open it on your phone.</p></div>
@@ -177,6 +178,16 @@ const APPS = [
     repo: 'saniotv-windows',
     downloads: [ { label: '💻 Download for Windows', match: n => n.endsWith('.exe'), primary: true } ],
     more: { label: 'Details', href: 'https://github.com/qayaskhan2000/saniotv-windows' }
+  },
+  {
+    id: 'saniodrama', cat: 'entertainment', name: 'Sanio Drama', kind: 'Opens the ARY Plus website on TV and phones',
+    icon: 'icons/saniodrama.svg', badges: ['Android TV', 'Phone', 'Free', 'Beta'],
+    text: 'Opens the ARY Plus website full screen, with a pointer you move with the TV remote.',
+    points: ['Arrows move the pointer, OK clicks, Back goes back', "Uses the website's own player and ads", 'Works on Android 6 or newer', 'Not an official ARY app'],
+    repo: null,
+    fixed: { version: 'Version 1.1 · Beta' },
+    downloads: [ { label: '⬇ Download', primary: true, href: 'https://github.com/qayaskhan2000/sanio-ary-plus/raw/main/tv.apk' } ],
+    more: { label: 'Details', href: 'https://github.com/qayaskhan2000/sanio-ary-plus' }
   },
   {
     id: 'saniopos', cat: 'business', name: 'SANIO POS', kind: 'Point of sale for shops',

@@ -30,6 +30,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.view.WindowCompat
 import androidx.webkit.JavaScriptReplyProxy
+import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONObject
@@ -64,6 +65,7 @@ class MainActivity : AppCompatActivity() {
     private var filmSavedAt = 0L
     private var filmPointer = false
     private var blockedPopup: String? = null
+    private var pressedAt = -10 * 60_000L
     private var okHeld = false
     private var menuOpened = false
     private var exitAt = 0L
@@ -128,15 +130,15 @@ class MainActivity : AppCompatActivity() {
             displayZoomControls = false
             allowFileAccess = false
             allowContentAccess = false
-            mediaPlaybackRequiresUserGesture = true
+            mediaPlaybackRequiresUserGesture = false // adverts before a film start by themselves; without this the film waits forever
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             normalAgent = userAgentString
         }
         applyView()
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER))
             WebViewCompat.addWebMessageListener(w, "tvHost", setOf("*")) { _, m, _, _, reply -> onFilm(m.data, reply) }
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT))
-            WebViewCompat.addDocumentStartJavaScript(w, script, setOf("*"))
+        CookieManager.getInstance().setAcceptThirdPartyCookies(w, true) // players and sign-ins often run on a second address
+        installScript()
         w.settings.setSupportMultipleWindows(true) // so that pop-ups reach onCreateWindow
         w.webViewClient = Client()
         w.webChromeClient = Chrome()
@@ -145,6 +147,17 @@ class MainActivity : AppCompatActivity() {
                 play(Uri.parse(url))
             else download(url, agent, disposition, mime)
         }
+    }
+
+    // On by default on TVs: with an Android address some players mix up the advert and the film, and the film never starts.
+    private val desktopSite get() = prefs.getBoolean("desktopSite", isTv)
+    private val pageWidth get() = if (isTv) prefs.getInt("width", 1280) else 0
+    private var installed: ScriptHandler? = null
+    private fun fullScript() = "window.__tvWidth=$pageWidth;$script"
+    private fun installScript() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+        installed?.remove()
+        installed = web?.let { WebViewCompat.addDocumentStartJavaScript(it, fullScript(), setOf("*")) }
     }
 
     private inner class Client : WebViewClient() {
@@ -157,7 +170,7 @@ class MainActivity : AppCompatActivity() {
         }
         override fun onPageStarted(v: WebView, url: String, icon: android.graphics.Bitmap?) { saveFilm(); film = null; filmPage = ""; filmPlaying = false; updateToolbar() }
         override fun onPageFinished(v: WebView, url: String) {
-            v.evaluateJavascript(script, null) // does nothing if it is already there
+            v.evaluateJavascript(fullScript(), null) // does nothing if it is already there
             applyMode()
         }
         override fun doUpdateVisitedHistory(v: WebView, url: String, reload: Boolean) { updateToolbar() }
@@ -298,6 +311,7 @@ class MainActivity : AppCompatActivity() {
                 if (video == null) showToolbar(true)
                 else { filmPointer = !filmPointer; applyMode(); toast(if (filmPointer) "Pointer on. Hold OK to turn it off." else "Pointer off") }
             } else if (!down) {
+                pressedAt = SystemClock.uptimeMillis()
                 if (okHeld && !menuOpened) when {
                     pointerNow -> click()
                     video != null -> { film?.postMessage("toggle"); showBar() }
@@ -369,6 +383,16 @@ class MainActivity : AppCompatActivity() {
         val o = try { JSONObject(data ?: return) } catch (e: org.json.JSONException) { return }
         val page = web?.url ?: return
         if (ui.home.visibility == View.VISIBLE || !Address.isWeb(page)) return
+        if (o.has("want")) {
+            // The film started after an advert. Only follows a key press of the viewer in the last minutes.
+            val w = web ?: return
+            val x = o.optDouble("x", -1.0); val y = o.optDouble("y", -1.0)
+            if (remoteMode && video == null && x in 0.0..1.0 && y in 0.0..1.0 && SystemClock.uptimeMillis() - pressedAt < 5 * 60_000) {
+                reply.postMessage("arm")
+                w.postDelayed({ if (video == null) tap(w, x.toFloat() * w.width, y.toFloat() * w.height) }, 150)
+            }
+            return
+        }
         val isNew = film == null || filmPage != page
         film = reply; filmPage = page
         filmPosition = o.optDouble("c", 0.0).takeIf { it.isFinite() } ?: 0.0
@@ -541,8 +565,8 @@ class MainActivity : AppCompatActivity() {
         button("Home") { showHome() }
         starButton = button("☆ Save") { toggleBookmark() }
         modeButton = button("Tiles") { toggleMode() }
-        button("Zoom −") { zoom(-15) }
-        button("Zoom +") { zoom(15) }
+        button("Smaller") { zoom(false) }
+        button("Bigger") { zoom(true) }
         vpnButton = button("VPN") { vpnDialog() }
         button("More") { moreDialog() }
     }
@@ -612,16 +636,25 @@ class MainActivity : AppCompatActivity() {
         } catch (e: ActivityNotFoundException) { toast("Voice typing is not available on this TV.") }
     }
 
-    private fun zoom(by: Int) {
-        val z = (prefs.getInt("zoom", 100) + by).coerceIn(55, 250)
-        prefs.edit().putInt("zoom", z).apply()
-        applyView()
-        toast("Text size $z%")
+    private fun zoom(bigger: Boolean) {
+        if (isTv) { // a narrower page is drawn bigger
+            val now = pageWidth
+            val w = (if (bigger) WIDTHS.lastOrNull { it < now } else WIDTHS.firstOrNull { it > now }) ?: return toast("That is the limit")
+            prefs.edit().putInt("width", w).apply()
+            installScript()
+            web?.evaluateJavascript("window.__tv&&__tv.size&&__tv.size($w)", null)
+            toast("Page size ${WIDTHS[2] * 100 / w}%")
+        } else {
+            val z = (prefs.getInt("zoom", 100) + if (bigger) 15 else -15).coerceIn(55, 250)
+            prefs.edit().putInt("zoom", z).apply()
+            applyView()
+            toast("Text size $z%")
+        }
     }
 
     private fun applyView() = web?.settings?.run {
-        textZoom = prefs.getInt("zoom", 100)
-        userAgentString = if (prefs.getBoolean("desktop", false))
+        textZoom = if (isTv) 100 else prefs.getInt("zoom", 100)
+        userAgentString = if (desktopSite)
             normalAgent.replace(Regex("\\(.*?\\)(?= AppleWebKit)"), "(X11; Linux x86_64)").replace(" Mobile", "")
         else normalAgent
     }
@@ -653,12 +686,12 @@ class MainActivity : AppCompatActivity() {
         try { startActivity(i) } catch (e: ActivityNotFoundException) { toast(missing) }
 
     private fun moreDialog() {
-        val desktop = prefs.getBoolean("desktop", false)
+        val desktop = desktopSite
         AlertDialog.Builder(this).setItems(arrayOf("Desktop site: ${if (desktop) "On" else "Off"}",
             "Play a video file", "Clear history, cookies and sign-ins") +
             listOfNotNull(blockedPopup?.let { "Open blocked page: ${Uri.parse(it).host}" })) { _, i ->
             when (i) {
-                0 -> { prefs.edit().putBoolean("desktop", !desktop).apply(); applyView(); web?.reload() }
+                0 -> { prefs.edit().putBoolean("desktopSite", !desktop).apply(); applyView(); web?.reload() }
                 1 -> pickFile()
                 2 -> clearData()
                 3 -> blockedPopup?.let { go(it) }
@@ -722,6 +755,7 @@ class MainActivity : AppCompatActivity() {
                 add(Tile("Movies and TV"))
                 add(Tile("YouTube", "https://www.youtube.com"))
                 add(Tile("Tamasha", "https://www.tamashaweb.com"))
+                add(Tile("ARY Plus", "https://aryplus.tv"))
                 add(Tile("tapmad", "https://www.tapmad.com"))
                 add(Tile("Internet Archive films", "https://archive.org/details/feature_films"))
                 add(Tile("▶ Play a video file", PLAY_FILE))
@@ -787,6 +821,7 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val VPN_APP = "ch.protonvpn.android"
+        val WIDTHS = listOf(960, 1120, 1280, 1440, 1600, 1920)
         const val ADD = "app:add"
         val OK = intArrayOf(KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_BUTTON_A)
         val ARROWS = mapOf(KeyEvent.KEYCODE_DPAD_LEFT to "left", KeyEvent.KEYCODE_DPAD_RIGHT to "right",
